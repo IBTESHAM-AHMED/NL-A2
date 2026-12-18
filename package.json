@@ -9,7 +9,7 @@
   "name": "nl-a2",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/server.ts",
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -19,6 +19,8 @@
     "undici-types": "^8.9.0"
   },
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -26,7 +28,7 @@
     "url": "git+https://github.com/IBTESHAM-AHMED/NL-A2.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ibtesham Ahmed Promit",
   "license": "ISC",
   "type": "module",
   "bugs": {
