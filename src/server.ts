@@ -1,12 +1,14 @@
+import config from "./config/env";
 import app from "./app";
 
-const PORT = process.env.PORT;
+// const PORT = process.env.PORT ;
 const server = () => {
     try {
-        app.listen(PORT, () => {
-            console.log(`Server listening on port ${PORT}`)
+        app.listen(config.port, () => {
+            console.log(`Server listening on port ${config.port}`)
         })
-    } catch(error) {
-        console.error("Failed to connect port",error);
+    } catch (error) {
+        console.error("Failed to connect port", error);
     }
 }
+server();
