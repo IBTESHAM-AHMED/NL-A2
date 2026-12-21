@@ -1,29 +1,22 @@
 import { RequestHandler } from "express";
-import bcrypt from "bcrypt"
-import { passHelpers } from "../../utils/passwordHelpers";
-import { pool } from "../../config/db";
+import { authService } from "./auth.service";
+
 
 
 const signUp: RequestHandler = async (req, res, next) => {
 
     try {
-        const { name, email, password, role } = req.body;
-
-        const hashedPassword = await passHelpers.hashpassword(password);
-        const result = await pool.query(`
-        INSERT INTO users (name,email,password,role)
-        VALUES ($1,$2,$3,$4) 
-        RETURNING id,name,email,role,updated_at,created_at
-        `, [name, email, hashedPassword, role]
-        )
-
-        res.send({
-            message: "user signUped Successfully!",
-            data: result
+        const result= await authService.signUp(req.body);
+        
+        res.status(201).json({
+            success: true,
+            message: "User registered successfully",
+            data: result.rows[0],
         })
-    } catch (error) {
-        res.send({
-            message: error instanceof Error ? error.message : "An Unkown Error occured",
+    } catch (error:any) {
+        res.status(500).json({
+            success: false,
+            message : error?.message,
             data: error
         })
     }
