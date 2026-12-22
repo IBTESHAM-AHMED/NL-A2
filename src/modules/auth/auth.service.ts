@@ -4,8 +4,8 @@ import { IUser } from "../../modules/auth/auth.interface";
 import { jwtHelpers } from "../../utils/jwtHelpers";
 import { passHelpers } from "../../utils/passwordHelpers";
 
+//* Register User
 const signUp = async (payload: IUser) => {
-
     const { name, email, password, role } = payload;
     const hashedPassword = await passHelpers.hashpassword(password);
     const result = await pool.query(`
@@ -16,22 +16,32 @@ const signUp = async (payload: IUser) => {
     )
     return result.rows[0];
 }
-const login = async (email:string,password:string) =>{
-    const ifUserExists =await pool.query(`
-        SELECT * FROM users WHERE email=$1
-        `,[email]);
-        const user = ifUserExists.rows[0];
 
-        if(!user|| !passHelpers.compareHash(password,user.password)){
-            const error = new Error("Invalid Email or Password!!")
-            throw error;
-        }
-        const token = jwtHelpers.generateToken({
-            id:user.id, 
-            email:user.email, 
-            role:user.role 
-        });
-        return {user,token};
+//* Login User
+const login = async (email: string, password: string) => {
+    const ifUserExists = await pool.query(`
+        SELECT * FROM users WHERE email=$1
+        `, [email]);
+
+    const user = ifUserExists.rows[0];
+    // console.log(user); returns undefined if no user
+
+
+    if (!user) throw new Error("Invalid Email or Password!");
+
+    const checkPass = await passHelpers.compareHash(password, user.password);
+
+    if (!checkPass) throw new Error("Invalid Email or Password!");
+
+    delete user.password;
+    delete user.created_at;
+    delete user.updated_at;
+    //* Genarate JWT Token
+    const token = jwtHelpers.generateToken({
+        id: user.id,
+        role: user.role
+    });
+    return { token, user };
 }
 export const authService = {
     signUp,

@@ -24,11 +24,11 @@ const signUp: RequestHandler = async (req, res, next) => {
 const login: RequestHandler = async (req, res, next) => {
     try {
         const {email,password}=req.body;
-        const {user, token}= await authService.login(email,password);
+        const {token, user}= await authService.login(email,password);
         res.status(200).json({
             success: true,
             message: "Login successful",
-            data: {user,token},
+            data: {token,user},
         })
     } catch (error:any) {
         res.status(500).json({
