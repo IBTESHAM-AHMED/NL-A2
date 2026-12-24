@@ -5,7 +5,7 @@ import config from "../config/env";
 
 const generateToken= (payload: JwtPayload)=>{
     return jwt.sign(payload, config.jwt_secret as string,{
-        expiresIn: "1d"
+        expiresIn: config.jwt_expires_in as jwt.SignOptions["expiresIn"],
     })
 }
 
