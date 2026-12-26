@@ -1,6 +1,7 @@
 
 import { pool } from "../../config/db";
 import { IUser } from "../../modules/auth/auth.interface";
+import { AppError } from "../../types/appError";
 import { jwtHelpers } from "../../utils/jwtHelpers";
 import { passHelpers } from "../../utils/passwordHelpers";
 
@@ -10,7 +11,7 @@ const signUp = async (payload: IUser) => {
     const hashedPassword = await passHelpers.hashpassword(password);
     const result = await pool.query(`
         INSERT INTO users (name,email,password,role)
-        VALUES ($1,$2,$3,$4) 
+        VALUES ($1,$2,$3,COALESCE($4,'attendee')) 
         RETURNING id,name,email,role,created_at,updated_at
         `, [name, email, hashedPassword, role]
     )
@@ -27,11 +28,11 @@ const login = async (email: string, password: string) => {
     // console.log(user); returns undefined if no user
 
 
-    if (!user) throw new Error("Invalid Email or Password!");
+    if (!user) throw new AppError("Invalid Email or Password!",401);
 
     const checkPass = await passHelpers.compareHash(password, user.password);
 
-    if (!checkPass) throw new Error("Invalid Email or Password!");
+    if (!checkPass) throw new AppError("Invalid Email or Password!",401);
 
     delete user.password;
     delete user.created_at;
