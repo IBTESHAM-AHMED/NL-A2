@@ -3,17 +3,17 @@ import config from "../config/env";
 
 
 
-const generateToken= (payload: JwtPayload)=>{
-    return jwt.sign(payload, config.jwt_secret as string,{
-        expiresIn: config.jwt_expires_in as jwt.SignOptions["expiresIn"],
+const generateToken = (payload: JwtPayload) => {
+    return jwt.sign(payload, config.jwt_secret, {
+        expiresIn: config.jwt_expires_in,
     })
 }
 
-const verifyToken=(token:string)=>{
+const verifyToken = (token: string) => {
     return jwt.verify(token, config.jwt_secret as string);
 }
 
-export const jwtHelpers={
+export const jwtHelpers = {
     generateToken,
     verifyToken,
 }
