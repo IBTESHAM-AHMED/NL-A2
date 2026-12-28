@@ -8,7 +8,8 @@ const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     if (err instanceof AppError) {
         res.status(err.statusCode).json({
             success: false,
-            message: err.message
+            message: err.message,
+            ...(err.errors && { errors: err.errors }),
         })
 
         return;

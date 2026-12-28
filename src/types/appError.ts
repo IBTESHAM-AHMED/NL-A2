@@ -1,11 +1,16 @@
 
 
-export class AppError extends Error{
-    statusCode:number;
+export class AppError extends Error {
+    statusCode: number;
+    errors?: { field: string; message: string }[];
 
-    constructor(message: string, statusCode: number){
-        super(message);
-        this.statusCode= statusCode;
+    constructor(
+        message: string,
+        statusCode: number,
+        errors?: { field: string; message: string }[]) {
+            super(message);
+            this.statusCode = statusCode;
+            this.errors = errors;
     }
 
 }
