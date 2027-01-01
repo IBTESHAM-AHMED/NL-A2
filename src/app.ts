@@ -1,7 +1,8 @@
 import express, { Application, Request } from "express"
 import cors from "cors";
-import authRouter from "./modules/auth/auth.route";
 import  errorHandler  from "./middleware/error.middleware";
+import authRouter from "./modules/auth/auth.route";
+import eventRouter from "./modules/event/event.route";
 
 const app = express();
 
@@ -14,7 +15,9 @@ app.get("/",(req,res)=>{
     res.send({message: "Welcome to Event Hive!!!"})
 })
 
-app.use("/api/v1/auth",authRouter) 
+app.use("/api/v1/auth",authRouter);
+app.use("/api/v1/events",eventRouter);
+
 
 app.use(errorHandler)
 
